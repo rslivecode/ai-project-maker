@@ -1,6 +1,6 @@
 # Brand, Design, Tech Stack, Skills
 
-Give your AI agent **exactly one** of the two prompts below. Both lead to the same result: a phase-wise workflow plus a `MASTER_BUILD_PROMPT.md`, both created in your project folder (never inside `ai-project-maker/`).
+Give your AI agent **exactly one** of the two prompts below. Both lead to the same result: a phase-wise workflow, `docs/workflow/WORKFLOW.md`, created in your project folder (never inside `ai-project-maker/`). Each phase in it has its own copy-ready prompt.
 
 ---
 
@@ -36,8 +36,8 @@ Run Phase 2 from ai-project-maker/agent/PLAYBOOK.md in "custom" mode:
 1. Apply my details everywhere they matter across PROJECT_ROOT/docs/ (brand, UX/UI, architecture, database, API, security, DevOps, test plan, backlog, marketing, sales, support, finance costs, etc.). Keep my choices; for any "?" keep your earlier suggestion. Warn me if a choice conflicts with requirements, and recommend a fix.
 2. Record every change in docs/CHANGELOG.md and update docs/DECISIONS.md.
 3. Create docs/workflow/WORKFLOW.md: a phase-wise, step-by-step workflow to take the project from 0% to 100% production-ready and live.
-4. Create PROJECT_ROOT/MASTER_BUILD_PROMPT.md from ai-project-maker/templates/MASTER_BUILD_PROMPT.template.md, filled in for this project.
-5. Finish by telling me: "Copy MASTER_BUILD_PROMPT.md and give it to me to start the build."
+Use ai-project-maker/templates/WORKFLOW.template.md as the exact structure: one section per phase, each with its steps and ONE self-contained, copy-ready prompt in its own fenced code block (so it can be copied with one click). Do not create any single prompt that builds the whole project.
+4. Finish by telling me: "Open docs/workflow/WORKFLOW.md, copy the Phase 0 prompt and give it to me. Do one phase at a time."
 ```
 
 ---
@@ -52,12 +52,12 @@ I have no brand, design, tech stack or skills of my own. Your suggestions in PRO
 Run Phase 2 from ai-project-maker/agent/PLAYBOOK.md in "suggested" mode:
 1. Re-check docs/ for consistency and gaps and fix them. Lock the brand, design system, tech stack and skills as final in docs/DECISIONS.md.
 2. Create docs/workflow/WORKFLOW.md: a phase-wise, step-by-step workflow to take the project from 0% to 100% production-ready and live.
-3. Create PROJECT_ROOT/MASTER_BUILD_PROMPT.md from ai-project-maker/templates/MASTER_BUILD_PROMPT.template.md, filled in for this project.
-4. Finish by telling me: "Copy MASTER_BUILD_PROMPT.md and give it to me to start the build."
+   Use ai-project-maker/templates/WORKFLOW.template.md as the exact structure: one section per phase, each with its steps and ONE self-contained, copy-ready prompt in its own fenced code block (so it can be copied with one click). Do not create any single prompt that builds the whole project.
+3. Finish by telling me: "Open docs/workflow/WORKFLOW.md, copy the Phase 0 prompt and give it to me. Do one phase at a time."
 ```
 
 ---
 
 ## Build
 
-Open `MASTER_BUILD_PROMPT.md` in your project folder, copy all of it, and paste it to your agent. It completes every workflow step until the product is production-ready.
+Open `docs/workflow/WORKFLOW.md` in your project folder. Copy the **Phase 0** prompt and paste it to your agent. When the agent finishes and reports, copy the next phase prompt and paste it. Repeat until the last phase is done and the product is production-ready. Paste one phase at a time and do not skip phases.

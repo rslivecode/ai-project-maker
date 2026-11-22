@@ -11,8 +11,7 @@ This repository contains **only the tool**: instructions, prompts and templates.
 ```text
 my-project/                     <- PROJECT_ROOT (open this folder in your AI agent)
 ├── ai-project-maker/           <- this repository (never modified by the agent)
-├── docs/                       <- all business and technical documents (generated)
-├── MASTER_BUILD_PROMPT.md      <- generated build prompt
+├── docs/                       <- all business documents and workflow/WORKFLOW.md (generated)
 ├── app/, web/, api/, mobile/   <- your product code (generated)
 └── ...                         <- all your other project files
 ```
@@ -24,8 +23,8 @@ flowchart LR
   A[Write idea in IDEA.md] --> B[Agent acts as every team and writes all documents]
   B --> C[Agent tells you to open BRAND-DESIGN-TECH.md]
   C --> D[Give Prompt A or Prompt B]
-  D --> E[Agent creates workflow + MASTER_BUILD_PROMPT.md]
-  E --> F[Give master prompt to agent]
+  D --> E[Agent creates WORKFLOW.md with one prompt per phase]
+  E --> F[Give Phase 0 prompt, then Phase 1, and so on]
   F --> G[Production-ready product]
 ```
 
@@ -38,8 +37,8 @@ flowchart LR
 5. **Brand, design, tech stack, skills:** open [`BRAND-DESIGN-TECH.md`](BRAND-DESIGN-TECH.md) and give the agent **one** of the two prompts:
    - **Prompt A:** you have your own brand, design, tech stack, skills, etc. Fill in the details and the agent updates them everywhere.
    - **Prompt B:** you have none. The agent's suggestions become final.
-6. The agent creates a phase-wise workflow (`docs/workflow/WORKFLOW.md`) and `MASTER_BUILD_PROMPT.md` in your project folder.
-7. **Build:** copy the content of `MASTER_BUILD_PROMPT.md` and paste it to the agent. It completes every step from 0 to 100%, ready for a live launch.
+6. The agent creates a phase-wise workflow (`docs/workflow/WORKFLOW.md`) in your project folder. Every phase in it has its own ready-to-copy prompt.
+7. **Build, one phase at a time:** open `docs/workflow/WORKFLOW.md`, copy the Phase 0 prompt and paste it to the agent. When it finishes, copy the Phase 1 prompt, and so on. After the last phase the product is production-ready.
 
 ## What the agent produces
 
@@ -55,7 +54,7 @@ flowchart LR
 | `BRAND-DESIGN-TECH.md` | Two ready prompts to customize or confirm brand, design, tech stack, skills |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Entry points that AI agents read automatically |
 | `agent/` | The agent's operating manual: playbook, teams, documents, quality bar |
-| `templates/` | Master build prompt and workflow templates |
+| `templates/` | Workflow template (phase-wise prompts) |
 
 ## Tips
 
