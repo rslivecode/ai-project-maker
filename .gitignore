@@ -1,9 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Local test runs of the tool (see TESTING.md)
+/sandbox/
+
+# Tooling
+node_modules/
+__pycache__/
+*.log
+
+# Never commit secrets
 .env
 .env.*
 !.env.example
-node_modules/
-.DS_Store
-Thumbs.db
-*.log
-.idea/
-.vscode/

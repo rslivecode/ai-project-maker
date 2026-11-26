@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a new team, document, add-on, template or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want added or improved?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it help users?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Which files would change? (optional)
+      placeholder: agent/DOCUMENTS.md, prompts/1-DOCUMENTS.md, ...

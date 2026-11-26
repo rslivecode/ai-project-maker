@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in the prompts, rules or flow does not work
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Tool version
+      description: Contents of the VERSION file
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: AI agent and model
+      placeholder: Claude Code + Claude Sonnet, Gemini CLI + Gemini Pro, ...
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage or phase
+      options:
+        - Stage 1A-1F (documents)
+        - Stage 2 Prompt A (custom)
+        - Stage 2 Prompt B (suggested)
+        - Stage 3 build phase
+        - Resume / change request / new feature
+        - Setup / README
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened vs. what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Prompt used, relevant agent output or logs (remove any secrets or personal data)
